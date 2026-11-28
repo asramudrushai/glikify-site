@@ -474,6 +474,7 @@ footer a{color:var(--ivory)}
         <h2>Real person. Clever technology.</h2>
         <p>I'm Sara, founder of Glikify, based in Derby. I served in the armed forces, then spent around nine years with East Midlands Ambulance Service as a qualified Ambulance Technician.</p>
         <p>I taught myself AI and built my own technology. Now I use it to make content and admin simple for busy businesses.</p>
+        <p>I use AI responsibly: your likeness is only used with your permission, AI content is labelled where it needs to be, and I never create fake reviews or results.</p>
         <p class="key">When you work with Glikify, you work with me.</p>
       </div>
     </div>
@@ -561,8 +562,8 @@ var WORK = [
   { kind:"pair", before:"work/olive-before.jpg", after:"work/olive-after.jpg", category:"Product photography", title:"Terra Delyssa olive oil", note:"Kitchen phone photo restyled into a Mediterranean campaign image. Not affiliated with or endorsed by Terra Delyssa.", concept:true },
   { kind:"pair", before:"work/tea-before.jpg", after:"work/tea-after.jpg", category:"Product photography", title:"Fifth Ray cosmic hue tea", note:"Phone photo restyled into a vibrant campaign image, styled with real ingredients from the blend. Not affiliated with or endorsed by Fifth Ray.", concept:true },
   { kind:"pair", before:"work/medicube-before.jpg", after:"work/medicube-after.jpg", category:"Product photography", title:"Medicube Collagen Jelly Cream", note:"Phone photo restyled into a campaign image. Not affiliated with or endorsed by Medicube.", concept:true },
-  // { kind:"video", src:"work/sample-1.mp4", poster:"", category:"AI twin videos", title:"AI twin talking to camera", concept:true, hero:true },   <- video: remove the // at the start once uploaded
-  // { kind:"video", src:"work/sample-2.mp4", poster:"", category:"UGC-style content", title:"UGC-style product video", concept:true, hero:true },   <- video: remove the // at the start once uploaded
+  { kind:"video", src:"work/sample-1.mp4", poster:"work/sample-1.jpg", category:"AI twin videos", title:"Sara's own AI twin", note:"Made from one photo and a short voice recording. No filming.", own:true, hero:true },
+  { kind:"video", src:"work/sample-2.mp4", poster:"work/sample-2.jpg", category:"AI twin videos", title:"AI twin: business explainer", note:"The same twin, a different script. Send the words, get the video.", own:true },
   // { kind:"video", src:"work/sample-3.mp4", poster:"", category:"Product videos", title:"Product showcase", concept:true },   <- video: remove the // at the start once uploaded
   { kind:"pair", before:"work/honey-before.jpg", after:"work/honey-ad.jpg", afterLabel:"Picture ad by Glikify", category:"Picture ads", title:"Mama Buci Zambian honey", note:"Phone photo turned into a finished social media ad, headline included. Not affiliated with or endorsed by Mama Buci.", concept:true },
   { kind:"pair", before:"work/velvetiser-before.jpg", after:"work/velvetiser-ad.jpg", afterLabel:"Picture ad by Glikify", category:"Picture ads", title:"Hotel Chocolat Velvetiser Banana", note:"Phone photo turned into a finished social media ad, headline included. Not affiliated with or endorsed by Hotel Chocolat.", concept:true },
@@ -577,7 +578,7 @@ var WORK = [
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const grid = document.getElementById('grid'), filters = document.getElementById('filters');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const meta = w => '<figcaption><b>'+esc(w.title)+'</b><span>'+esc(w.category)+(w.concept?' · Concept work':' · Client work')+'</span>'+(w.note?'<span>'+esc(w.note)+'</span>':'')+'</figcaption>';
+  const meta = w => '<figcaption><b>'+esc(w.title)+'</b><span>'+esc(w.category)+(w.own?' · Our own':w.concept?' · Concept work':' · Client work')+'</span>'+(w.note?'<span>'+esc(w.note)+'</span>':'')+'</figcaption>';
   let current = 'All';
 
   function refresh(){
